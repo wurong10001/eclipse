@@ -1,0 +1,48 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "eclipse/eclipse/tokenizer"
+
+import {
+  "eclipse/eclipse/gguf",
+}
+
+// Values
+pub fn byte_to_code(Int32) -> Int32
+
+pub fn code_to_byte(Int32) -> Int32?
+
+pub fn contraction_len(Array[Char], Int32) -> Int32
+
+pub fn decode_utf8_lossy(Array[Byte]) -> String
+
+pub fn push_utf8(Int32, Array[Byte]) -> Unit
+
+// Errors
+
+// Types and methods
+pub struct StreamDecoder {
+  mut pending : Array[Byte]
+}
+pub fn StreamDecoder::feed(Self, Array[Byte]) -> String
+pub fn StreamDecoder::new() -> Self
+
+pub struct Tokenizer {
+  vocab : Map[String, Int32]
+  tokens : Array[String]
+  token_types : Array[Int32]
+  merges : Map[String, Int32]
+  specials : Array[(String, Int32)]
+  eos : Int32
+}
+pub fn Tokenizer::decode(Self, Array[Int32]) -> String
+pub fn Tokenizer::encode(Self, String) -> Array[Int32]
+pub fn Tokenizer::eos_id(Self) -> Int32
+pub fn Tokenizer::from_gguf(@gguf.GgufFile) -> Self raise
+pub fn Tokenizer::token_bytes(Self, Int32) -> Array[Byte]
+pub fn Tokenizer::token_id(Self, String) -> Int32?
+pub fn Tokenizer::token_string(Self, Int32) -> String
+pub fn Tokenizer::token_type(Self, Int32) -> Int32
+pub fn Tokenizer::vocab_size(Self) -> Int32
+
+// Type aliases
+
+// Traits

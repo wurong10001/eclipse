@@ -1,0 +1,83 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "eclipse/eclipse/engine"
+
+import {
+  "eclipse/eclipse/gguf",
+  "moonbitlang/core/random",
+}
+
+// Values
+pub fn dequant_row(UInt32, Bytes, Int32, Int32, Array[Float], Int32) -> Unit raise
+
+pub fn is_stop_token(Int32, Int32, Int32) -> Bool
+
+pub fn sample_logits(Array[Float], Float, @random.Rand) -> Int32
+
+// Errors
+
+// Types and methods
+type Layer
+
+pub struct Qwen2Config {
+  n_blocks : Int32
+  hidden : Int32
+  ffn : Int32
+  n_heads : Int32
+  n_kv_heads : Int32
+  head_dim : Int32
+  rope_base : Float
+  rms_eps : Float
+  vocab : Int32
+  n_ctx : Int32
+}
+pub fn Qwen2Config::from_gguf(@gguf.GgufFile, Int32) -> Self raise
+
+pub struct Qwen2Model {
+  cfg : Qwen2Config
+  tok_embd : Tensor
+  output_w : Tensor
+  output_norm : Tensor
+  output_f32 : Array[Float]
+  layers : Array[Layer]
+  k_cache : Array[Array[Float]]
+  v_cache : Array[Array[Float]]
+  scratch : Array[Float]
+  x : Array[Float]
+  xnorm : Array[Float]
+  q : Array[Float]
+  k : Array[Float]
+  v : Array[Float]
+  att_out : Array[Float]
+  tmp : Array[Float]
+  ffn_buf : Array[Float]
+  scores : Array[Float]
+  logits : Array[Float]
+  cos : Array[Float]
+  sin : Array[Float]
+  mut n_pos : Int32
+}
+pub fn Qwen2Model::config(Self) -> Qwen2Config
+pub fn Qwen2Model::forward(Self, Int32, Int32, Bool) -> Unit raise
+pub fn Qwen2Model::logits(Self) -> Array[Float]
+pub fn Qwen2Model::new(@gguf.GgufFile, Int32) -> Self raise
+pub fn Qwen2Model::sample_argmax(Self) -> Int32
+
+pub struct Tensor {
+  name : String
+  dtype : UInt32
+  ne : Array[UInt64]
+  data : Bytes
+  base : Int64
+  row_bytes : Int64
+}
+pub fn Tensor::dequant_row(Self, Int32, Array[Float], Int32) -> Unit raise
+pub fn Tensor::from_gguf(@gguf.GgufFile, String) -> Self? raise
+pub fn Tensor::get_f32(Self, Int32) -> Float raise
+pub fn Tensor::n_rows(Self) -> Int32
+pub fn Tensor::row_byte_offset(Self, Int32) -> Int64
+pub fn Tensor::row_dot(Self, Int32, Array[Float], Int32, Array[Float]) -> Float raise
+pub fn Tensor::row_len(Self) -> Int32
+
+// Type aliases
+
+// Traits

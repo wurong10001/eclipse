@@ -1,0 +1,9 @@
+import {
+  "eclipse/eclipse/gguf",
+  "moonbitlang/core/math",
+  "moonbitlang/core/random",
+}
+
+options(
+  "allow-experimental-packages": true,
+)

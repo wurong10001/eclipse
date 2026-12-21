@@ -1,0 +1,8 @@
+import {
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/encoding/utf8",
+}
+
+options(
+  "allow-experimental-packages": true,
+)

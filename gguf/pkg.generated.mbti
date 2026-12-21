@@ -1,0 +1,62 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "eclipse/eclipse/gguf"
+
+// Values
+pub fn dtype_layout(UInt32) -> (UInt64, UInt64) raise
+
+pub fn dtype_name(UInt32) -> String
+
+pub async fn load(String) -> GgufFile
+
+// Errors
+
+// Types and methods
+pub struct GgufFile {
+  version : UInt32
+  tensor_count : UInt64
+  metadata_count : UInt64
+  metadata : Map[String, GgufValue]
+  tensors : Array[GgufTensorInfo]
+  alignment : UInt32
+  data_offset : UInt64
+  file_size : Int64
+  data : Bytes
+}
+pub fn GgufFile::meta(Self, String) -> GgufValue?
+pub fn GgufFile::meta_array_len(Self, String) -> Int32?
+pub fn GgufFile::meta_int(Self, String) -> Int64?
+pub fn GgufFile::meta_string(Self, String) -> String?
+pub fn GgufFile::meta_uint(Self, String) -> UInt64?
+pub fn GgufFile::param_count(Self) -> UInt64
+pub fn GgufFile::quant_stats(Self) -> Map[String, (UInt64, UInt64)]
+pub fn GgufFile::tensor(Self, String) -> GgufTensorInfo?
+
+pub struct GgufTensorInfo {
+  name : String
+  dims : Array[UInt64]
+  dtype : UInt32
+  offset : UInt64
+}
+pub fn GgufTensorInfo::byte_size(Self) -> UInt64 raise
+pub fn GgufTensorInfo::nelems(Self) -> UInt64
+
+pub(all) enum GgufValue {
+  I8(Int64)
+  I16(Int64)
+  I32(Int64)
+  I64(Int64)
+  U8(UInt64)
+  U16(UInt64)
+  U32(UInt64)
+  U64(UInt64)
+  F32(Double)
+  F64(Double)
+  Boolean(Bool)
+  Str(String)
+  Arr(Array[GgufValue])
+}
+pub fn GgufValue::display(Self) -> String
+
+// Type aliases
+
+// Traits

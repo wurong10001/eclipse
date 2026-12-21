@@ -1,0 +1,7 @@
+import {
+  "eclipse/eclipse/gguf",
+}
+
+options(
+  "allow-experimental-packages": true,
+)
