@@ -423,3 +423,17 @@ pub fn Qwen2Model::sample_argmax(self : Qwen2Model) -> Int32 {
   }
   best
 }
+
+///|
+/// Number of token positions currently held in the KV cache.
+pub fn Qwen2Model::n_pos(self : Qwen2Model) -> Int32 {
+  self.n_pos
+}
+
+///|
+/// Drop the whole conversation: subsequent forwards restart at position 0.
+/// Cached values do not need to be cleared, they are overwritten as the
+/// new conversation streams in.
+pub fn Qwen2Model::reset(self : Qwen2Model) -> Unit {
+  self.n_pos = 0
+}

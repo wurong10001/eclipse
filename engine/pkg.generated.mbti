@@ -59,7 +59,9 @@ pub struct Qwen2Model {
 pub fn Qwen2Model::config(Self) -> Qwen2Config
 pub fn Qwen2Model::forward(Self, Int32, Int32, Bool) -> Unit raise
 pub fn Qwen2Model::logits(Self) -> Array[Float]
+pub fn Qwen2Model::n_pos(Self) -> Int32
 pub fn Qwen2Model::new(@gguf.GgufFile, Int32) -> Self raise
+pub fn Qwen2Model::reset(Self) -> Unit
 pub fn Qwen2Model::sample_argmax(Self) -> Int32
 
 pub struct Tensor {

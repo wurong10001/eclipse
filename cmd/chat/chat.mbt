@@ -288,6 +288,67 @@ fn tok_self_check(tok : @tok.Tokenizer) -> Unit {
     }
   }
   println("encode/decode: \{pass} passed, \{fail} failed")
+  segmented_check(tok)
+}
+
+///|
+/// Incremental chatting feeds the model `encode(history) + encode(new
+/// fragment)` instead of re-encoding the whole text. With byte-level BPE,
+/// pre-tokenization splits at control tokens, so the two must agree when
+/// every segment boundary is a control token (as in the Qwen template).
+fn segmented_check(tok : @tok.Tokenizer) -> Unit {
+  println("== segmented encode check ==")
+  let cases : Array[(String, String)] = [
+    (
+      "<|im_start|>system\nsys<|im_end|>\n", "<|im_start|>user\nhello<|im_end|>\n<|im_start|>assistant\n",
+    ),
+    (
+      "<|im_start|>user\n第一轮<|im_end|>\n<|im_start|>assistant\n回复<|im_end|>\n",
+      "<|im_start|>user\n第二轮 abc 123<|im_end|>\n",
+    ),
+  ]
+  let mut pass = 0
+  let mut fail = 0
+  for case in cases {
+    let (a, b) = case
+    let whole = tok.encode(a + b)
+    let seg = tok.encode(a)
+    let seg_b = tok.encode(b)
+    let ok = whole.length() == seg.length() + seg_b.length()
+    if ok {
+      let mut i = 0
+      let mut same = true
+      while i < seg.length() {
+        if whole[i] != seg[i] {
+          same = false
+          break
+        }
+        i += 1
+      }
+      if same {
+        let mut j = 0
+        while j < seg_b.length() {
+          if whole[seg.length() + j] != seg_b[j] {
+            same = false
+            break
+          }
+          j += 1
+        }
+      }
+      if same {
+        pass += 1
+      } else {
+        fail += 1
+        println("FAIL boundary: \{a[-20:]} | \{b[:20]}")
+      }
+    } else {
+      fail += 1
+      println(
+        "FAIL lengths: whole=\{whole.length()} seg=\{seg.length()}+\{seg_b.length()}",
+      )
+    }
+  }
+  println("segmented encode: \{pass} passed, \{fail} failed")
 }
 
 ///|
