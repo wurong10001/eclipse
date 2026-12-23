@@ -36,20 +36,48 @@ REPL 内：`/reset` 清空对话，`/exit` 退出。
 | `--n-ctx N` | `1024` | KV cache 上下文长度 |
 | `--tok-test` | — | 对照官方 tokenizer 做 8 组编码/解码自检 |
 | `--gen-test` | — | 贪心生成冒烟测试 |
+| `--archive-dir DIR` | `archive` | 对话档案馆目录（`/save /load /ls`） |
 | `--quiet` | — | 跳过模型摘要 |
+
+## 多入口与虚拟包
+
+一个仓库、一份核心代码，两个编译入口：
+
+| 产物 | 缓存策略 | 说明 |
+|---|---|---|
+| `cmd/chat` | `cache_fresh`（每轮重算） | 本地交互 REPL，含对话档案馆 |
+| `cmd/serve` | `cache_reuse`（KV 跨轮复用） | HTTP API + 静态 Web 控制台 |
+
+缓存策略以**虚拟包**（virtual package）声明在 `cache/`（只有接口），两个实现包
+`cache_fresh/`、`cache_reuse/` 各自 `virtual(implement:)`；入口在 moon.pkg 里用
+`overrides:` 在编译期注入——零运行时开销，两个产物互相隔离。
+
+```bash
+moon build --release cmd/chat   # 本地客户端
+moon build --release cmd/serve  # 服务器
+```
+
+## 对话档案馆
+
+聊天会把对话保存为 JSON token id 数组，可完整恢复（同样的分词边界）：
+
+- chat REPL：`/save <名>`、`/load <名>`、`/ls`
+- serve HTTP：`POST /save`、`POST /load`、`GET /archives`
 
 ## 代码结构
 
 ```
-gguf/        GGUF v3 二进制解析（magic / 元数据 / tensor 目录 / dtype 表）
-tokenizer/   GPT-2 BPE：字节级映射、Qwen2 预分词、合并表、流式 UTF-8 解码器
-engine/      CPU 推理
-  dequant.mbt    f16 与各量化的行级反量化
-  tensor.mbt     Tensor 视图 + 融合 dot 内核（反量化与点积一次完成）
-  model.mbt      Qwen2 模型加载与前向（RMSNorm/RoPE/GQA/SwiGLU/KV cache/logits）
-  generate.mbt   argmax 与 temperature 采样
-cmd/chat/    eclipse-chat 客户端与交互 REPL
-cmd/main/    最小可执行示例
+gguf/          GGUF v3 二进制解析
+tokenizer/     GPT-2 BPE + Qwen2 预分词 + 流式 UTF-8 解码
+engine/        CPU 推理（反量化 / 融合 dot / Qwen2 前向 / 采样）
+cache/         虚拟包：缓存策略接口
+cache_fresh/   每轮重算实现（本地）
+cache_reuse/   KV 跨轮复用实现（服务器）
+archive/       对话档案馆（JSON token ids）
+cmd/chat/      本地 REPL 客户端
+cmd/serve/     HTTP 服务器（REST API + 静态 web 根目录）
+web/           前端控制台（index.html / app.js / style.css）
+cmd/main/      最小可执行示例
 ```
 
 ## 测试

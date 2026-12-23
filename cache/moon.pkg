@@ -1,0 +1,9 @@
+virtual(has_default: false)
+
+import {
+  "eclipse/eclipse/engine",
+}
+
+options(
+  "allow-experimental-packages": true,
+)

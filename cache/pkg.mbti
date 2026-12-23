@@ -1,0 +1,11 @@
+package "eclipse/eclipse/cache"
+
+import {
+  "eclipse/eclipse/engine",
+}
+
+pub fn prepare(@engine.Qwen2Model, Array[Int], Array[Int], Int32, Int32) -> Unit raise
+
+pub fn finish(@engine.Qwen2Model, Array[Int], Int32, Int32) -> Unit raise
+
+pub fn status(@engine.Qwen2Model, Array[Int]) -> String

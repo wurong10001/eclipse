@@ -27,7 +27,7 @@ async fn main {
           tok,
           arg_int(argv, "--max-tokens", 512),
           arg_float(argv, "--temperature", 0.0),
-          has_flag(argv, "--cache"),
+          arg_str(argv, "--archive-dir", "archive"),
         )
       }
     }
@@ -404,4 +404,16 @@ fn gen_test(model : @engine.Qwen2Model, tok : @tok.Tokenizer) -> Unit raise {
     pos += 1
   }
   println("flush: \{dec.feed([])}")
+}
+
+///|
+/// Read the string value following `flag` in argv, or `default_`.
+fn arg_str(argv : Array[String], flag : String, default_ : String) -> String {
+  let n = argv.length()
+  for i in 0..<n {
+    if argv[i] == flag && i + 1 < n {
+      return argv[i + 1]
+    }
+  }
+  default_
 }

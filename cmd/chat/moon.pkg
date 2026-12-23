@@ -2,14 +2,19 @@ import {
   "eclipse/eclipse/gguf",
   "eclipse/eclipse/tokenizer" @tok,
   "eclipse/eclipse/engine",
+  "eclipse/eclipse/cache",
+  "eclipse/eclipse/archive",
   "moonbitlang/core/env",
   "moonbitlang/core/string",
   "moonbitlang/core/random",
   "moonbitlang/core/async/stdio",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/encoding/utf8",
 }
 
 pkgtype(kind: "executable")
 
 options(
   "allow-experimental-packages": true,
+  overrides: [ "eclipse/eclipse/cache_fresh" ],
 )

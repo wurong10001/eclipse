@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>eclipse · 本地推理控制台</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="title">eclipse <span>· 本地 CPU 推理控制台</span></div>
+    <div id="status" class="status">连接中…</div>
+  </header>
+  <main>
+    <div id="archive-bar" class="archive-bar">
+      <input id="archive-name" placeholder="档案名">
+      <button id="btn-save">保存会话</button>
+      <button id="btn-load">加载会话</button>
+      <button id="btn-list">刷新档案</button>
+      <select id="archive-list"></select>
+      <button id="btn-reset" class="danger">重置对话</button>
+    </div>
+    <div id="log"></div>
+    <div id="waiting" class="hint" hidden>生成中…本地 CPU 推理，每个 token 约 1–2 秒</div>
+  </main>
+  <form id="f">
+    <input id="m" autocomplete="off" placeholder="输入消息，回车发送" autofocus>
+    <button type="submit" id="btn-send">发送</button>
+  </form>
+  <script src="app.js"></script>
+</body>
+</html>

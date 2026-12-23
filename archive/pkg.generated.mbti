@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "eclipse/eclipse/archive"
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Archive {
+  dir : String
+}
+pub async fn Archive::ensure(Self) -> Unit
+pub async fn Archive::list(Self) -> Array[String]
+pub async fn Archive::load(Self, String) -> Array[Int32]?
+pub fn Archive::new(String) -> Self
+pub fn Archive::path(Self, String) -> String
+pub async fn Archive::save(Self, String, Array[Int32]) -> Unit
+
+// Type aliases
+
+// Traits
