@@ -5,7 +5,7 @@ async fn main {
   match parse_model_path(argv) {
     None =>
       eprintln(
-        "usage: eclipse-chat --model <path-to-gguf> [options]\n  --tok-test       verify tokenizer against reference ids\n  --gen-test       short greedy generation smoke test\n  --max-tokens N   generation cap per turn (default 512)\n  --temperature F  sampling temperature (default 0, greedy)\n  --n-ctx N        context window for the KV cache (default 1024)\n  --quiet          skip the model summary",
+        "usage: eclipse-chat --model <path-to-gguf> [options]\n  --tok-test       verify tokenizer against reference ids\n  --gen-test       short greedy generation smoke test\n  --max-tokens N   generation cap per turn (default 512)\n  --temperature F  sampling temperature (default 0, greedy)\n  --n-ctx N        context window for the KV cache (default 1024)\n  --cache          keep the KV cache across turns (prefix reuse; server mode)\n  --quiet          skip the model summary",
       )
     Some(path) => {
       let f = @gguf.load(path)
@@ -27,6 +27,7 @@ async fn main {
           tok,
           arg_int(argv, "--max-tokens", 512),
           arg_float(argv, "--temperature", 0.0),
+          has_flag(argv, "--cache"),
         )
       }
     }
